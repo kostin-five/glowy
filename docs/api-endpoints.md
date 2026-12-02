@@ -21,6 +21,7 @@
 | `GET /api/ai/usage` |
 | `POST /api/ai/analyze` |
 | `POST /api/ai/mind-hub` |
+| `POST /api/ai/mind-hub/public` |
 | `POST /api/ai/subtask-draft` |
 | `POST /api/chat` |
 | `POST /api/payments/yookassa/webhook` |

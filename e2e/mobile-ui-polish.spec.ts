@@ -123,6 +123,7 @@ const prepareApp = async (page: Page) => {
 
 test.describe("mobile UI polish", () => {
   test("keeps the dashboard read-only and the real orb animation enabled", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 7, 28, 12));
     await prepareApp(page);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize({ width: 320, height: 720 });

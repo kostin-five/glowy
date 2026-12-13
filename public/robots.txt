@@ -1,3 +1,7 @@
+# Yandex must be able to read the noindex tag on every page.
+User-agent: Yandex
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /dashboard

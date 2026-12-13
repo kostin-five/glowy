@@ -105,6 +105,15 @@ npm --prefix backend run start:prod
 и `REGISTRATION_ENABLED=false`; на клиенте —
 `VITE_REGISTRATION_ENABLED=false`.
 
+Для прямых запросов к GigaChat сервер по умолчанию использует
+`https://api.giga.chat` и сам добавляет `/v1/chat/completions`.
+Если в Render указан прежний адрес `https://gigachat.devices.sberbank.ru`,
+замените его в `GIGACHAT_BASE_URL` на `https://api.giga.chat`. Сервер также
+распознаёт прежний адрес и подставляет новый. Авторизация через
+`GIGACHAT_AUTH_URL` остаётся на `https://ngw.devices.sberbank.ru:9443/api/v2/oauth`.
+Для проверки именно GigaChat в гостевом чате нужны `GUEST_AI_PROVIDER=gigachat`
+и серверный ключ `GIGACHAT_AUTH_KEY`.
+
 Миграции выполняются только для отдельно согласованной базы с проверенной
 резервной копией. Не добавляйте их автоматически в каждую сборку или запуск.
 Для новой согласованной базы используется:

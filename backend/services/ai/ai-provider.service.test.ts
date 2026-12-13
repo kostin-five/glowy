@@ -71,6 +71,30 @@ test("uses DeepSeek without calling fallback after primary success", async () =>
   assert.deepEqual(calls, ["https://deepseek.test/chat/completions"]);
 });
 
+for (const baseUrl of [undefined, "https://gigachat.devices.sberbank.ru/", "https://api.giga.chat/"]) {
+  test(`GigaChat uses the current API and separate OAuth endpoint for ${baseUrl ?? "default settings"}`, async () => {
+    configureDirectProviders();
+    delete process.env.GIGACHAT_AUTH_URL;
+    if (baseUrl) process.env.GIGACHAT_BASE_URL = baseUrl;
+    else delete process.env.GIGACHAT_BASE_URL;
+
+    const calls: string[] = [];
+    global.fetch = async (url) => {
+      calls.push(String(url));
+      return String(url).endsWith("/oauth")
+        ? jsonResponse({ access_token: "test-token" })
+        : jsonResponse({ choices: [{ message: { content: "answer" } }] });
+    };
+
+    const result = await generateContentWithAiProvider("hello", "provider test", null, "gigachat");
+    assert.equal(result.text, "answer");
+    assert.deepEqual(calls, [
+      "https://ngw.devices.sberbank.ru:9443/api/v2/oauth",
+      "https://api.giga.chat/v1/chat/completions",
+    ]);
+  });
+}
+
 test("falls back once to GigaChat after primary rate limiting", async () => {
   configureDirectProviders();
   const calls: string[] = [];

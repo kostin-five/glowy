@@ -513,10 +513,11 @@ const requestGigaChatCompletion = async ({
   token: string;
   budget: ProviderBudget;
 }): Promise<ProviderResult> => {
-  const baseUrl = (process.env.GIGACHAT_BASE_URL || "https://api.giga.chat").replace(
-    /\/$/,
-    ""
-  );
+  const configuredUrl = process.env.GIGACHAT_BASE_URL?.trim().replace(/\/+$/, "");
+  const baseUrl =
+    !configuredUrl || configuredUrl.toLowerCase() === "https://gigachat.devices.sberbank.ru"
+      ? "https://api.giga.chat"
+      : configuredUrl;
   const model = process.env.GIGACHAT_MODEL || "GigaChat";
   const payload = await requestJson({
     url: `${baseUrl}/v1/chat/completions`,
